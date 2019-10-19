@@ -27,6 +27,5 @@
     <string name="image">https://image.tmdb.org/t/p/w500/</string>
     <string name="key">cc864a3c5fca1db3b3cc333fcc1fce13</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

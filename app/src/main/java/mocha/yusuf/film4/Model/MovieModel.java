@@ -34,9 +34,6 @@ public class MovieModel implements Parcelable {
     @SerializedName("original_title")
     private String original_title;
 
-    @SerializedName("genre_ids")
-    private int[] genre_ids;
-
     @SerializedName("title")
     private String title;
 
@@ -79,10 +76,6 @@ public class MovieModel implements Parcelable {
 
     public String getOriginal_title() {
         return original_title;
-    }
-
-    public int[] getGenre_ids() {
-        return genre_ids;
     }
 
     public String getTitle() {
@@ -133,10 +126,6 @@ public class MovieModel implements Parcelable {
         this.original_title = original_title;
     }
 
-    public void setGenre_ids(int[] genre_ids) {
-        this.genre_ids = genre_ids;
-    }
-
     public void setTitle(String title) {
         this.title = title;
     }
@@ -153,7 +142,7 @@ public class MovieModel implements Parcelable {
         this.release_date = release_date;
     }
 
-    public MovieModel(double popularity, int vote_count, String poster_path, int id, boolean adult, String backdrop_path, String original_language, String original_title, int[] genre_ids, String title, double vote_average, String overview, String release_date) {
+    public MovieModel(double popularity, int vote_count, String poster_path, int id, boolean adult, String backdrop_path, String original_language, String original_title, String title, double vote_average, String overview, String release_date) {
         this.popularity = popularity;
         this.vote_count = vote_count;
         this.poster_path = poster_path;
@@ -162,12 +151,12 @@ public class MovieModel implements Parcelable {
         this.backdrop_path = backdrop_path;
         this.original_language = original_language;
         this.original_title = original_title;
-        this.genre_ids = genre_ids;
         this.title = title;
         this.vote_average = vote_average;
         this.overview = overview;
         this.release_date = release_date;
     }
+
 
     @Override
     public int describeContents() {
@@ -184,7 +173,6 @@ public class MovieModel implements Parcelable {
         dest.writeString(this.backdrop_path);
         dest.writeString(this.original_language);
         dest.writeString(this.original_title);
-        dest.writeIntArray(this.genre_ids);
         dest.writeString(this.title);
         dest.writeDouble(this.vote_average);
         dest.writeString(this.overview);
@@ -200,14 +188,13 @@ public class MovieModel implements Parcelable {
         this.backdrop_path = in.readString();
         this.original_language = in.readString();
         this.original_title = in.readString();
-        this.genre_ids = in.createIntArray();
         this.title = in.readString();
         this.vote_average = in.readDouble();
         this.overview = in.readString();
         this.release_date = in.readString();
     }
 
-    public static final Parcelable.Creator<MovieModel> CREATOR = new Parcelable.Creator<MovieModel>() {
+    public static final Creator<MovieModel> CREATOR = new Creator<MovieModel>() {
         @Override
         public MovieModel createFromParcel(Parcel source) {
             return new MovieModel(source);

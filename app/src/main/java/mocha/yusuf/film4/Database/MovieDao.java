@@ -1,6 +1,5 @@
 package mocha.yusuf.film4.Database;
 
-import android.arch.lifecycle.LiveData;
 import android.arch.persistence.room.Dao;
 import android.arch.persistence.room.Delete;
 import android.arch.persistence.room.Insert;
@@ -14,13 +13,16 @@ import mocha.yusuf.film4.Model.MovieModel;
 @Dao
 public interface MovieDao {
     @Query("SELECT * from Movies ORDER BY title ASC")
-    LiveData<List<MovieModel>> getMovies();
+    List<MovieModel> getMovies();
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    void insertMovie(MovieModel movieModel);
+    long insertMovie(MovieModel movieModel);
+
+    @Query("SELECT * from Movies WHERE id = :id")
+    MovieModel checkMovies(int id);
 
     @Delete
-    void deleteMovie(MovieModel movieModel);
+    int deleteMovie(MovieModel movieModel);
 
     @Query("DELETE FROM Movies")
     void deleteAllMovie();

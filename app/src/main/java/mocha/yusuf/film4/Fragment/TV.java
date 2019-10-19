@@ -47,6 +47,7 @@ public class TV extends Fragment {
         recyclerView = view.findViewById(R.id.recyler);
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+
         if (savedInstanceState == null || !(Locale.getDefault().getLanguage().equals(lang))){
             lang = Locale.getDefault().getLanguage();
             final ProgressDialog progressDialog = new ProgressDialog(getActivity());
